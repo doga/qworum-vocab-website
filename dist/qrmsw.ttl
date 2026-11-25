@@ -1,0 +1,248 @@
+BASE <https://vocab.qworum.net/qrmsw.ttl>
+
+PREFIX qrmsw: <#>
+PREFIX qrmd:  <https://vocab.qworum.net/qrmd.ttl#>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+PREFIX vann:  <http://purl.org/vocab/vann/>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+
+<https://vocab.qworum.net/qrmsw.ttl>
+  vann:preferredNamespacePrefix 'qrmsw';
+  vann:preferredNamespaceUri 'https://vocab.qworum.net/qrmsw.ttl#'^^qrmd:anyIRI ;
+  rdfs:label 'Qworum Service Web Ontology'@en ;
+  rdfs:comment '''
+    An ontology for describing Qworum services. Service/API owners can publish service descriptions on the same website. These descriptions have the path /.well-known/qworum.ttl. These descriptions are useful for AI-piloted Qworum applications, and to provide IDE support for Qworum.
+  '''@en ;
+  vann:example '''
+    PREFIX foaf:  <http://xmlns.com/foaf/0.1/>
+    PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX qrmsw: <https://vocab.qworum.net/qrmsw.ttl#>
+    PREFIX qrmd:  <https://vocab.qworum.net/qrmd.ttl#>
+    PREFIX :      <http://site.example/>
+
+    [] qrmm:begin [].
+
+    [] qrmm:end [].
+  '''^^qrmd:turtle .
+
+
+
+################### CLASSES #########################################################
+
+qrmsw:Interface a rdfs:Class ;
+  rdfs:label 'Qworum interface'@en ;
+  rdfs:comment '''
+    Interface that is implementable by a Qworum class.
+  '''@en .
+
+qrmsw:Class a rdfs:Class ;
+# qrmsw:Class rdfs:subClassOf rdfs:Class ;
+  rdfs:label 'Qworum class'@en ;
+  rdfs:comment '''
+    A Qworum API. Qworum APIs are classes in the OOP sense, and they are instantiated in Qworum sessions. Instances of Qworum classes are called "Qworum objects".
+  '''@en .
+
+qrmsw:Method a rdfs:Class ;
+  rdfs:label 'Method'@en ;
+  rdfs:comment '''
+    A method in a class or interface.
+  '''@en .
+
+qrmsw:Value a rdfs:Class ;
+  rdfs:label 'Data value'@en ;
+  rdfs:comment '''
+    JSON or RDF value.
+  '''@en .
+
+qrmsw:SemanticValue rdfs:subClassOf qrmsw:Value ;
+  rdfs:label 'RDF value'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmsw:JsonValue rdfs:subClassOf qrmsw:Value ;
+  rdfs:label 'JSON value'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmsw:Variable a rdfs:Class ;
+  rdfs:label 'Variable'@en ;
+  rdfs:comment '''
+    Variable in a method.
+  '''@en .
+
+qrmsw:ObjectVariable rdfs:subClassOf qrmsw:Variable ;
+  rdfs:label 'Object variable'@en ;
+  rdfs:comment '''
+    Variable whose value is an instance of a Qworum class.
+  '''@en .
+
+qrmsw:JsonVariable rdfs:subClassOf qrmsw:Variable ;
+  rdfs:label 'JSON variable'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmsw:SemanticVariable rdfs:subClassOf qrmsw:Variable ;
+  rdfs:label 'Semantic variable'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmsw:UserRole a rdfs:Class ;
+  rdfs:label 'User role'@en ;
+  rdfs:comment '''
+    User roles is how methods restrict access to them. Class descriptions can indicate which roles will be let through for which methods.
+  '''@en .
+
+qrmsw:Roleset a rdfs:Class ;
+  rdfs:label 'User roles'@en ;
+  rdfs:comment '''
+    A set of user roles that maps out the types of users for a given application category. Examples: a roleset for CMS applications, or a roleset for tenant applications. Application-specific rolesets are also allowed.
+  '''@en .
+
+qrmsw:Fault a rdfs:Class ;
+  rdfs:label 'Fault'@en ;
+  rdfs:comment '''
+  '''@en .
+
+
+
+################### PROPERTIES #########################################################
+
+qrmsw:version a rdf:Property ;
+  rdfs:label 'Version'@en ;
+  rdfs:comment '''
+    Class or interface version. The semver notation is used.
+  '''@en ;
+  rdfs:domain qrmsw:Class ;
+  rdfs:range xsd:string;
+  rdfs:seeAlso 'https://semver.org/'^^qrmd:anyIRI.
+
+qrmsw:implements a rdf:Property ;
+  rdfs:label 'Implements'@en ;
+  rdfs:comment '''
+    
+  '''@en ;
+  rdfs:domain qrmsw:Class ;
+  rdfs:range qrmsw:Interface .
+
+qrmsw:extends a rdf:Property ;
+  rdfs:label 'Extends'@en ;
+  rdfs:comment '''
+    
+  '''@en ;
+  rdfs:domain qrmsw:Interface ;
+  rdfs:range qrmsw:Interface .
+
+qrmsw:name a rdf:Property ;
+  rdfs:label 'Name'@en ;
+  rdfs:comment '''
+    Name of a property, parameter or variable.
+  '''@en ;
+  rdfs:range rdfs:Literal .
+
+qrmsw:base a rdf:Property ;
+  rdfs:label 'Name'@en ;
+  rdfs:comment '''
+    The base path. Base path of a class. An IRI path that starts and ends with an "/". The slashes are implicitly added if they are missing. A path segment can contain the ":language" language placeholder and the ":version" semver version placeholder. Example: "/:language/api/:version/"
+  '''@en ;
+  rdfs:domain qrmsw:Class ;
+  rdfs:range xsd:string .
+
+qrmsw:property a rdf:Property ;
+# qrmsw:property a rdf:Property ;
+  rdfs:label 'Property of a Qworum object'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+  # rdfs:domain qrmsw:Class .
+
+qrmsw:method a rdf:Property ;
+  rdfs:label 'Method of a Qworum object.'@en ;
+  rdfs:comment '''
+    A method defined by a class or interface.
+  '''@en ;
+  rdfs:range qrmsw:Method .
+
+qrmsw:path a rdf:Property;
+  rdfs:label 'Path of a method'@en ;
+  rdfs:comment '''
+    The path of a method of a class or interface. An IRI path that does not start with an "/". The actual path of the method is the concatenation of the base path of the class and this path.
+  '''@en ;
+  rdfs:domain qrmsw:Method;
+  rdfs:range xsd:string.
+
+qrmsw:parameter a rdf:Property ;
+  rdfs:label 'Call parameter of a method'@en ;
+  rdfs:domain qrmsw:Method ;
+  rdfs:range qrmsw:Parameter .
+
+qrmsw:role a rdf:Property ;
+  rdfs:label 'User role'@en ;
+  rdfs:comment '''
+    User roles that are allowed to call the method.
+  '''@en ;
+  # rdfs:domain qrmsw:Method ;
+  rdfs:range qrmsw:UserRole .
+
+qrmsw:variable a rdf:Property ;
+  rdfs:label 'Variable'@en ;
+  rdfs:comment '''
+    Local variable in a method.
+  '''@en ;
+  rdfs:domain qrmsw:Method ;
+  rdfs:range qrmsw:Variable .
+
+qrmsw:type a rdf:Property ;
+  rdfs:label 'Type'@en ;
+  rdfs:comment '''
+    Class of a property or variable.
+  '''@en ;
+  rdfs:domain qrmsw:ObjectVariable ;
+  rdfs:range qrmsw:Class .
+
+qrmsw:returns a rdf:Property ;
+  rdfs:label 'Return value'@en ;
+  rdfs:comment '''
+    Return value of a method.
+  '''@en ;
+  rdfs:domain qrmsw:Method ;
+  rdfs:range qrmsw:Value .
+
+qrmsw:raises a rdf:Property ;
+  rdfs:label 'Raised fault'@en ;
+  rdfs:comment '''
+    A fault that the method may raise.
+  '''@en ;
+  rdfs:domain qrmsw:Method ;
+  rdfs:range qrmsw:Fault .
+
+qrmsw:schema a rdf:Property ;
+  rdfs:label 'JSON schema'@en ;
+  rdfs:comment '''
+    Schema of JSON data returned by a method, stored in a variable or property, or received by a method
+  '''@en .
+
+qrmsw:shape a rdf:Property ;
+  rdfs:label 'Shape of semantic data'@en ;
+  rdfs:comment '''
+    Shape of semantic data returned by a method, stored in a variable or property, or received by a method.
+    An IRI subject defines the SHACL shape of the data. A qrmsw:shexShape literal subject defines the ShEx shape of the data. 
+  '''@en ;
+  rdfs:domain qrmsw:SemanticValue .
+
+qrmsw:comment a rdf:Property ;
+  rdfs:label 'Comment'@en ;
+  rdfs:range rdfs:Literal ;
+  skos:exactMatch rdfs:comment .
+
+qrmsw:parentRole a rdf:Property ;
+  rdfs:label 'Parent role'@en ;
+  rdfs:comment 'In a parentRole statement, the subject role has all the access permissions of the object role. This means: if a user has the subject role, then he/she also has the object role.'@en ;
+  rdfs:domain qrmsw:UserRole ;
+  rdfs:range qrmsw:UserRole .
+

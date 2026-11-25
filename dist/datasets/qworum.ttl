@@ -1,0 +1,58 @@
+PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
+PREFIX ex: <#>
+PREFIX qrmd: <https://vocab.qworum.net/qrmd.ttl#>
+
+# /.well-known/qworum.ttl
+
+ex:v1.0.0 a :Class ;
+  # :implements </qworum/interfaces/shop/v1.ttl#id> ;
+
+  :version '1.0.0';
+  :base '/v:version', '/:language/v:version';
+
+  :property [ # qrmsw:ObjectVariable
+    :name 'property 1';
+    :type <https://site.example/classes/class1.ttl#v1.0.0>
+  ];
+
+  :method [
+    :role ex:writer ;
+    :path 'method1/'; # matches "/v1.0.0/method1/", "/en/v1.0.0/method1/" etc
+
+    :parameter [ # qrmsw:JsonVariable
+      :name 'param 1' ;
+      :schema 'https://site.example/schema1.schema.json'^^qrmd:anyIRI
+    ];
+
+    :variable [ # qrmsw:SemanticVariable
+      :name 'var 1' ;
+      :shape 'https://site.example/shape.shex'^^qrmd:anyIRI
+    ];
+
+    :returns [ # qrmsw:JsonValue
+      :schema 'https://site.example/schema1.schema.json'^^qrmd:anyIRI
+    ];
+
+    :raises ex:fault1 
+  ].
+
+
+ex:cmsRoles a :Roleset ;
+  :role ex:editor ;
+  :role ex:reader ;
+  :role ex:writer .
+
+ex:writer a :UserRole ;
+  :name 'Writer';
+  :comment ''@en .
+
+ex:reader a :UserRole ;
+  :name 'Reader';
+  :comment ''@en .
+
+ex:editor a :UserRole ;
+  :name 'Editor';
+  :parentRole ex:reader ;
+  :comment ''@en .
+
+ex:fault1 a :Fault .

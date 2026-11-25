@@ -65,3 +65,10 @@ qrmd:mermaid a rdfs:Datatype ;
   '''@en;
   rdfs:range rdfs:Literal ;
   rdfs:seeAlso 'https://mermaid.ai/open-source/intro/'^^qrmd:anyIRI .
+
+qrmd:shexShape a rdfs:Datatype ;
+  rdfs:label 'ShEx shape'@en;
+  rdfs:comment '''
+    ShEx shape of semantic data.
+  '''@en ;
+  rdfs:seeAlso 'https://shex.io/'^^qrmd:anyIRI .
