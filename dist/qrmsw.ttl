@@ -27,11 +27,11 @@ BASE <https://vocab.qworum.net/qrmsw.ttl>
 
 ################### CLASSES #########################################################
 
-qrmsw:Module a rdfs:Class ;
+qrmsw:ClassPath a rdfs:Class ;
 # qrmsw:Class rdfs:subClassOf rdfs:Class ;
-  rdfs:label 'Qworum module'@en ;
+  rdfs:label 'Class path'@en ;
   rdfs:comment '''
-    Modules are used to create path hierarchies to structure class URLs.
+    Path of a Qworum class.
   '''@en .
 
 qrmsw:Class a rdfs:Class ;
@@ -169,15 +169,15 @@ qrmsw:module a rdf:Property ;
   rdfs:comment '''
     A module.
   '''@en ;
-  rdfs:domain qrmsw:Module ;
-  rdfs:range qrmsw:Module .
+  rdfs:domain qrmsw:ClassPath ;
+  rdfs:range qrmsw:ClassPath .
 
 qrmsw:class a rdf:Property ;
   rdfs:label 'Class'@en ;
   rdfs:comment '''
     Class in a module.
   '''@en ;
-  rdfs:domain qrmsw:Module ;
+  rdfs:domain qrmsw:ClassPath ;
   rdfs:range qrmsw:Class .
 
 qrmsw:version a rdf:Property ;
@@ -237,14 +237,18 @@ qrmsw:method a rdf:Property ;
   ];
   rdfs:range qrmsw:Method .
 
+qrmsw:classPath a rdf:Property;
+  rdfs:label 'Class path'@en ;
+  rdfs:domain qrmsw:ClassPath ;
+  rdfs:range xsd:string.
+
 qrmsw:path a rdf:Property;
   rdfs:label 'Method path'@en ;
   rdfs:comment '''
     The path of a method of a class or interface. An IRI path that does not start with an "/". The actual path of the method is the concatenation of the base path of the class and this path.
   '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:Method qrmsw:Module )
-  ];  rdfs:range xsd:string.
+  rdfs:domain qrmsw:Method ;
+  rdfs:range xsd:string.
 
 qrmsw:parameter a rdf:Property ;
   rdfs:label 'Call parameter'@en ;
