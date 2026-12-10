@@ -1,0 +1,41 @@
+PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
+PREFIX my: <#>
+PREFIX qrmd: <https://vocab.qworum.net/qrmd.ttl#>
+PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
+
+<#1.0.0> a :Interface ;
+  :extends <application.ttl#1.0.0>;
+  :label 'Email client interface v1.0.0'@en ;
+  :roleset <../rolesets/email-client-roleset.ttl#id>;
+
+  :method [
+    :label 'View email'@en ;
+    :path 'view/';
+    :userRole <../rolesets/email-client-roleset.ttl#reader> ;
+    :parameter [
+      :name 'message id';
+      :schema 'https://vocab.qworum.net/string.schema.json'^^qrmd:anyIRI
+    ]
+  ];
+
+  :method [
+    :label 'Compose email'@en ;
+    :path 'compose/';
+    :userRole <../rolesets/email-client-roleset.ttl#writer> ;
+    :parameter [
+      :name 'from';
+      :schema '../schemas/email-address.schema.json'^^qrmd:anyIRI
+    ];
+    :parameter [
+      :name 'to';
+      :schema '../schemas/email-address.schema.json'^^qrmd:anyIRI ;
+      :optional true
+    ];
+    :parameter [
+      :name 'subject';
+      :schema '../schemas/string.schema.json'^^qrmd:anyIRI;
+      :optional true
+    ];
+    :raises my:messageNotSent
+  ].
+

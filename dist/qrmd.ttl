@@ -21,7 +21,6 @@ qrmd:anyIRI a rdfs:Datatype ;
     A literal that is an IRI. When an IRI does not lead to the definition of an RDF resource, then the IRI should be contained in an RDF literal.
   '''@en;
   skos:exactMatch xsd:anyURI .
-
 qrmd:turtle a rdfs:Datatype ;
   rdfs:label 'RDF/Turtle code'@en;
   rdfs:comment '''
@@ -35,7 +34,6 @@ qrmd:json a rdfs:Datatype ;
   rdfs:comment '''
     JSON (JavaScript Object Notation) content.
   '''@en;
-  rdfs:range rdfs:Literal ;
   rdfs:seeAlso 'https://www.json.org/json-en.html'^^qrmd:anyIRI .
 
 qrmd:markdown a rdfs:Datatype ;
@@ -66,9 +64,21 @@ qrmd:mermaid a rdfs:Datatype ;
   rdfs:range rdfs:Literal ;
   rdfs:seeAlso 'https://mermaid.ai/open-source/intro/'^^qrmd:anyIRI .
 
-qrmd:shexShape a rdfs:Datatype ;
+qrmd:shex a rdfs:Datatype ;
   rdfs:label 'ShEx shape'@en;
   rdfs:comment '''
     ShEx shape of semantic data.
   '''@en ;
   rdfs:seeAlso 'https://shex.io/'^^qrmd:anyIRI .
+
+qrmd:semver a rdfs:Datatype ;
+  rdfs:label 'Semantic version'@en ;
+  rdfs:comment '''
+    A semantic version such as "3.7.9-pre.1+revision.15723". 
+    
+    These are parseable by this regex: 
+    /^(?<major>0|[1-9]\\d*)\\.(?<minor>0|[1-9]\\d*)\\.(?<patch>0|[1-9]\\d*)(?:-(?<pre>(?:0|[1-9]\\d*|\\d*[a-zA-Z-][a-zA-Z0-9-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][a-zA-Z0-9-]*))*))?(?:\\+(?<build>[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$/
+  '''@en ;
+  rdfs:seeAlso 
+    'https://semver.org/'^^qrmd:anyIRI ,
+    'https://github.com/jlindsey/semantic'^^qrmd:anyIRI .

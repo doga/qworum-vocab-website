@@ -1,0 +1,17 @@
+PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
+
+<#id> a :Roleset ;
+  :userRole <#admin>, <#reader>, <#writer> .
+
+<#writer> a :UserRole ;
+  :name 'Writer';
+  :parentRole <#reader> ;
+  :comment 'Can compose and send emails.'@en .
+
+<#reader> a :UserRole ;
+  :name 'Reader';
+  :comment 'Can read emails.'@en .
+
+<#admin> a :UserRole ; 
+  :name 'Admin';
+  :comment 'Can change application settings.'@en .

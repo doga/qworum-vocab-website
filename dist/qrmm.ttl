@@ -22,8 +22,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
     PREFIX qrmd: <https://vocab.qworum.net/qrmd.ttl#>
     PREFIX :     <http://site.example/>
 
-    [] qrmm:begin [].
-
     :jonka
       a foaf:Person ;
       foaf:name "Jon Ka".
@@ -38,16 +36,14 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
     << :xyz rdf:comment ''\'-----BEGIN PGP MESSAGE-----
 
-   xEYGAQobIHZJX1AhiJD39eLuPBgiUU9wUA9VHYblySHkBONKU/usyxhsTwYJppfk
-   1S36bHIrDB8eJ8GKVnCPZSXsJ7rZrMkBy0p1AAAAAABXaGF0IHdlIG5lZWQgZnJv
-   bSB0aGUgZ3JvY2VyeSBzdG9yZToKCi0gdG9mdQotIHZlZ2V0YWJsZXMKLSBub29k
-   bGVzCsKYBgEbCgAAACkFgmOYo2MiIQbLGGxPBgmml+TVLfpscisMHx4nwYpWcI9l
-   JewnutmsyQAAAABpNiB2SV9QIYiQ9/Xi7jwYIlFPcFAPVR2G5ckh5ATjSlP7rCfQ
-   b7gKqPxbyxbhljGygHQPnqau1eBzrQD5QVplPEDnemrnfmkrpx0GmhCfokxYz9jj
-   FtCgazStmsuOXF9SFQE=
-   -----END PGP MESSAGE-----''\'@en  >> qrmm:pgpencrypted true .
-
-    [] qrmm:end [].
+xEYGAQobIHZJX1AhiJD39eLuPBgiUU9wUA9VHYblySHkBONKU/usyxhsTwYJppfk
+1S36bHIrDB8eJ8GKVnCPZSXsJ7rZrMkBy0p1AAAAAABXaGF0IHdlIG5lZWQgZnJv
+bSB0aGUgZ3JvY2VyeSBzdG9yZToKCi0gdG9mdQotIHZlZ2V0YWJsZXMKLSBub29k
+bGVzCsKYBgEbCgAAACkFgmOYo2MiIQbLGGxPBgmml+TVLfpscisMHx4nwYpWcI9l
+JewnutmsyQAAAABpNiB2SV9QIYiQ9/Xi7jwYIlFPcFAPVR2G5ckh5ATjSlP7rCfQ
+b7gKqPxbyxbhljGygHQPnqau1eBzrQD5QVplPEDnemrnfmkrpx0GmhCfokxYz9jj
+FtCgazStmsuOXF9SFQE=
+-----END PGP MESSAGE-----''\'@en  >> qrmm:pgpencrypted true .
   '''^^qrmd:turtle .
 
 qrmm:prose a rdf:Property ;

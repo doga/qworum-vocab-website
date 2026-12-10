@@ -1,0 +1,21 @@
+BASE </.well-known/qworum.ttl>
+PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
+
+[]
+  # a :Module ;
+  :path 'qrm';
+  :comment 'Class paths start with `/qrm/` or `/:language/qrm/`.'@en ;
+
+  :class [
+    :label 'Email client'@en;
+    :sameAs <https://vocab.qworum.net/classes/email-client.ttl#1.0.0> ;
+  ];
+
+  :module [
+    :path 'a/path';
+    :comment 'Class paths start with `/qrm/a/path/` or `/:language/qrm/a/path/`.'@en ;
+    :class [
+      :label 'Application'@en;
+      :sameAs <https://vocab.qworum.net/classes/application.ttl#1.0.0> ;
+    ]
+  ] .

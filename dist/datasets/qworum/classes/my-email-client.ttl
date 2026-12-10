@@ -1,0 +1,72 @@
+PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
+PREFIX my: <#>
+PREFIX qrmd: <https://vocab.qworum.net/qrmd.ttl#>
+PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
+
+<#1.0.0> a :Class ;
+  :implements <../interfaces/email-client.ttl#1.0.0> ;
+  :label 'Email client application'@en;
+  :version '1.0.0';
+  # :basePath '/:version', '/:language/:version';
+  :property [ # qrmsw:ObjectProperty
+    :name 'contacts';
+    :type <https://site.example/classes.ttl#Contacts-1.0.0>;
+    :private true
+  ];
+  :method [
+    :path 'main/';
+  ];
+  :method [
+    :path 'view/';
+  ];
+  :method [
+    :path 'compose/';
+  ];
+  :method [
+    :path 'settings/';
+    :userRole my:admin 
+  ].
+
+# my:Test-1.0.0 a :Class ;
+#   :version '1.0.0';
+#   :basePath '/v:version', '/:language/v:version';
+
+#   :method [
+#     :userRole my:writer ;
+#     :path 'method1/'; # matches "/v1.0.0/method1/", "/en/v1.0.0/method1/" etc
+#     :parameter [ # qrmsw:JsonParameter
+#       :name 'param 1' ;
+#       :schema 'https://site.example/schema1.schema.json'^^qrmd:anyIRI
+#     ];
+#     :variable [ # qrmsw:SemanticParameter
+#       :name 'var 1' ;
+#       :shape 'https://site.example/shape.shex'^^qrmd:anyIRI
+#     ];
+#     :returns [ # qrmsw:JsonValue
+#       :schema 'https://site.example/schema1.schema.json'^^qrmd:anyIRI
+#     ];
+#     :raises my:fault1 
+#   ];
+  
+#   :method [
+#     :userRole my:writer ;
+#     :path 'method1/'; # matches "/v1.0.0/method1/", "/en/v1.0.0/method1/" etc
+
+#     :parameter [ # qrmsw:JsonVariable
+#       :name 'param 1' ;
+#       :schema 'https://site.example/schema1.schema.json'^^qrmd:anyIRI
+#     ];
+
+#     :variable [ # qrmsw:SemanticVariable
+#       :name 'var 1' ;
+#       :shape 'https://site.example/shape.shex'^^qrmd:anyIRI
+#     ];
+
+#     :returns [ # qrmsw:JsonValue
+#       :schema 'https://site.example/schema1.schema.json'^^qrmd:anyIRI
+#     ];
+
+#     :raises my:fault1 
+#   ].
+
+
