@@ -1,3 +1,4 @@
+BASE <https://vocab.qworum.net/qrmsw.ttl>
 PREFIX qrmsw: <#>
 PREFIX qrmd:  <https://vocab.qworum.net/qrmd.ttl#>
 PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -6,7 +7,6 @@ PREFIX owl:   <http://www.w3.org/2002/07/owl#>
 PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
 PREFIX vann:  <http://purl.org/vocab/vann/>
 PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
-BASE <https://vocab.qworum.net/qrmsw.ttl>
 
 <https://vocab.qworum.net/qrmsw.ttl>
   vann:preferredNamespacePrefix 'qrmsw';
@@ -24,24 +24,23 @@ BASE <https://vocab.qworum.net/qrmsw.ttl>
   '''^^qrmd:turtle .
 
 
-
 ################### CLASSES #########################################################
 
-qrmsw:ClassPath a rdfs:Class ;
-# qrmsw:Class rdfs:subClassOf rdfs:Class ;
-  rdfs:label 'Class path'@en ;
+qrmsw:ComputeUnit a rdfs:Class ;
+  rdfs:label 'Compute unit'@en ;
   rdfs:comment '''
-    Path of a Qworum class.
+    Parent RDF class of Qworum classes and interfaces.
+    Used instead of [owl:unionOf (qrmsw:Class qrmsw:Interface)] in term definitions.
   '''@en .
 
-qrmsw:Class a rdfs:Class ;
+qrmsw:Class a rdfs:Class ; rdfs:subClassOf qrmsw:ComputeUnit ;
 # qrmsw:Class rdfs:subClassOf rdfs:Class ;
   rdfs:label 'Qworum class'@en ;
   rdfs:comment '''
     A Qworum API. Qworum APIs are classes in the OOP sense, and they are instantiated in Qworum sessions. Instances of Qworum classes are called "Qworum objects".
   '''@en .
 
-qrmsw:Interface a rdfs:Class ;
+qrmsw:Interface a rdfs:Class ; rdfs:subClassOf qrmsw:ComputeUnit ;
   rdfs:label 'Qworum interface'@en ;
   rdfs:comment '''
     Interface that is implementable by a Qworum class. Interfaces only contain public properties and public methods. Methods don't specify local variables.
@@ -51,6 +50,20 @@ qrmsw:Method a rdfs:Class ;
   rdfs:label 'Method'@en ;
   rdfs:comment '''
     A method in a class or interface.
+  '''@en .
+
+qrmsw:AnyJson a rdfs:Class ;
+  rdfs:label 'Any JSON data'@en ;
+  rdfs:comment '''
+    Parent class of JSON properties, JSON parameters, JSON variables and JSON values.
+    Used by this ontology to make statements containing owl:unionOf predicates unnecessary.
+  '''@en .
+
+qrmsw:AnySemantic a rdfs:Class ;
+  rdfs:label 'Any semantic data'@en ;
+  rdfs:comment '''
+    Parent class of semantic properties, semantic parameters, semantic variables and semantic values.
+    Used by this ontology to make statements containing owl:unionOf predicates unnecessary.
   '''@en .
 
 ##### Property
@@ -66,13 +79,13 @@ qrmsw:ObjectProperty rdfs:subClassOf qrmsw:Property ;
     Property whose value is an instance of a Qworum class.
   '''@en .
 
-qrmsw:JsonProperty rdfs:subClassOf qrmsw:Property ;
+qrmsw:JsonProperty rdfs:subClassOf qrmsw:Property, qrmsw:AnyJson ;
   rdfs:label 'JSON property'@en ;
   rdfs:comment '''
     
   '''@en .
 
-qrmsw:SemanticProperty rdfs:subClassOf qrmsw:Property ;
+qrmsw:SemanticProperty rdfs:subClassOf qrmsw:Property, qrmsw:AnySemantic ;
   rdfs:label 'Semantic property'@en ;
   rdfs:comment '''
     
@@ -86,13 +99,13 @@ qrmsw:Parameter a rdfs:Class ;
   '''@en .
 
 
-qrmsw:JsonParameter rdfs:subClassOf qrmsw:Parameter ;
+qrmsw:JsonParameter rdfs:subClassOf qrmsw:Parameter, qrmsw:AnyJson ;
   rdfs:label 'JSON parameter'@en ;
   rdfs:comment '''
     
   '''@en .
 
-qrmsw:SemanticParameter rdfs:subClassOf qrmsw:Parameter ;
+qrmsw:SemanticParameter rdfs:subClassOf qrmsw:Parameter, qrmsw:AnySemantic ;
   rdfs:label 'Semantic parameter'@en ;
   rdfs:comment '''
     
@@ -111,13 +124,13 @@ qrmsw:ObjectVariable rdfs:subClassOf qrmsw:Variable ;
     Variable whose value is an instance of a Qworum class.
   '''@en .
 
-qrmsw:JsonVariable rdfs:subClassOf qrmsw:Variable ;
+qrmsw:JsonVariable rdfs:subClassOf qrmsw:Variable, qrmsw:AnyJson ;
   rdfs:label 'JSON variable'@en ;
   rdfs:comment '''
     
   '''@en .
 
-qrmsw:SemanticVariable rdfs:subClassOf qrmsw:Variable ;
+qrmsw:SemanticVariable rdfs:subClassOf qrmsw:Variable, qrmsw:AnySemantic ;
   rdfs:label 'Semantic variable'@en ;
   rdfs:comment '''
     
@@ -130,14 +143,14 @@ qrmsw:Value a rdfs:Class ;
     JSON or RDF value.
   '''@en .
 
-qrmsw:SemanticValue rdfs:subClassOf qrmsw:Value ;
-  rdfs:label 'RDF value'@en ;
+qrmsw:JsonValue rdfs:subClassOf qrmsw:Value, qrmsw:AnyJson ;
+  rdfs:label 'JSON value'@en ;
   rdfs:comment '''
     
   '''@en .
 
-qrmsw:JsonValue rdfs:subClassOf qrmsw:Value ;
-  rdfs:label 'JSON value'@en ;
+qrmsw:SemanticValue rdfs:subClassOf qrmsw:Value, qrmsw:AnySemantic ;
+  rdfs:label 'RDF value'@en ;
   rdfs:comment '''
     
   '''@en .
@@ -164,31 +177,14 @@ qrmsw:Fault a rdfs:Class ;
 
 ################### PROPERTIES #########################################################
 
-qrmsw:module a rdf:Property ;
-  rdfs:label 'Module'@en ;
-  rdfs:comment '''
-    A module.
-  '''@en ;
-  rdfs:domain qrmsw:ClassPath ;
-  rdfs:range qrmsw:ClassPath .
-
-qrmsw:class a rdf:Property ;
-  rdfs:label 'Class'@en ;
-  rdfs:comment '''
-    Class in a module.
-  '''@en ;
-  rdfs:domain qrmsw:ClassPath ;
-  rdfs:range qrmsw:Class .
-
 qrmsw:version a rdf:Property ;
   rdfs:label 'Version'@en ;
   rdfs:comment '''
     Class version. The semver notation is used.
   '''@en ;
   rdfs:domain qrmsw:Class ;
-  rdfs:range [
-    owl:unionOf ( qrmd:semver xsd:string )
-  ].
+  # rdfs:domain qrmsw:ComputeUnit ;
+  rdfs:range xsd:string .
 
 qrmsw:implements a rdf:Property ;
   rdfs:label 'Implements'@en ;
@@ -207,6 +203,11 @@ qrmsw:extends a rdf:Property ;
   rdfs:range qrmsw:Interface .
 
 qrmsw:label a rdf:Property ;
+  rdfs:label 'Label'@en ;
+  rdfs:comment '''
+    Used for labeling Qworum classes, interfaces, methods etc.
+  '''@en ;
+  rdfs:range rdfs:Literal ;
   skos:exactMatch rdfs:label.
 
 qrmsw:name a rdf:Property ;
@@ -222,9 +223,7 @@ qrmsw:property a rdf:Property ;
   rdfs:comment '''
     Property of a Qworum object. Properties are where the state of Qworum objects are stored. A property can have JSON or RDF or a Qworum object as value.
   '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:Class qrmsw:Interface )
-  ];
+  rdfs:domain qrmsw:ComputeUnit ;
   rdfs:range qrmsw:Property .
 
 qrmsw:method a rdf:Property ;
@@ -232,15 +231,13 @@ qrmsw:method a rdf:Property ;
   rdfs:comment '''
     A method defined by a class or interface. Qworum does not have static methods (a.k.a. class methods), only instance methods. It's easy for an instance method to behave as a static method, simply by not reading/writing from/to the object's properties.
   '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:Class qrmsw:Interface )
-  ];
+  rdfs:domain qrmsw:ComputeUnit ;
   rdfs:range qrmsw:Method .
 
-qrmsw:classPath a rdf:Property;
-  rdfs:label 'Class path'@en ;
-  rdfs:domain qrmsw:ClassPath ;
-  rdfs:range xsd:string.
+qrmsw:basePath a rdf:Property;
+  rdfs:label 'Base path'@en ;
+  rdfs:domain qrmsw:Class ;
+  rdfs:range xsd:string .
 
 qrmsw:path a rdf:Property;
   rdfs:label 'Method path'@en ;
@@ -248,7 +245,7 @@ qrmsw:path a rdf:Property;
     The path of a method of a class or interface. An IRI path that does not start with an "/". The actual path of the method is the concatenation of the base path of the class and this path.
   '''@en ;
   rdfs:domain qrmsw:Method ;
-  rdfs:range xsd:string.
+  rdfs:range xsd:string .
 
 qrmsw:parameter a rdf:Property ;
   rdfs:label 'Call parameter'@en ;
@@ -266,42 +263,40 @@ qrmsw:optional a rdf:Property ;
   rdfs:domain qrmsw:Parameter ;
   rdfs:range xsd:boolean .
 
-qrmsw:private a rdf:Property ;
-  rdfs:label 'Private modifier'@en ;
-  rdfs:comment '''
-    Modifier to mark a property or method as private.
-  '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:Property qrmsw:Method )
-  ];
-  rdfs:range xsd:boolean .
+# qrmsw:private a rdf:Property ;
+#   rdfs:label 'Private modifier'@en ;
+#   rdfs:comment '''
+#     Modifier to mark a property or method as private.
+#   '''@en ;
+#   rdfs:domain [
+#     owl:unionOf ( qrmsw:Property qrmsw:Method )
+#   ];
+#   rdfs:range xsd:boolean .
 
-qrmsw:roleset a rdf:Property ;
-  rdfs:label 'Roleset'@en ;
-  rdfs:comment '''
+# qrmsw:roleset a rdf:Property ;
+#   rdfs:label 'Roleset'@en ;
+#   rdfs:comment '''
     
-  '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:Interface qrmsw:Class )
-  ];
-  rdfs:range qrmsw:Roleset .
+#   '''@en ;
+#   rdfs:domain qrmsw:Class ;
+#   rdfs:range qrmsw:Roleset .
 
-qrmsw:userRole a rdf:Property ;
-  rdfs:label 'User role'@en ;
-  rdfs:comment '''
-    User roles that control access to class methods. (⚠️🚧 also interface methods? if not, should interface methods be a separate class from class methods?)
-  '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:Method qrmsw:Roleset )
-  ];
-  rdfs:range qrmsw:UserRole .
+# qrmsw:userRole a rdf:Property ;
+#   rdfs:label 'User role'@en ;
+#   rdfs:comment '''
+#     User roles that control access to class methods. (⚠️🚧 also interface methods? if not, should interface methods be a separate class from class methods?)
+#   '''@en ;
+#   rdfs:domain [
+#     owl:unionOf ( qrmsw:Method qrmsw:Roleset )
+#   ];
+#   rdfs:range qrmsw:UserRole .
 
-qrmsw:parentRole a rdf:Property ;
-  rdfs:label 'Parent role'@en ;
-  skos:closeMatch skos:narrower ;
-  rdfs:comment 'In a parentRole statement, the subject role has all the access permissions of the object role. This means: if a user has the subject role, then he/she also has the object role.'@en ;
-  rdfs:domain qrmsw:UserRole ;
-  rdfs:range qrmsw:UserRole .
+# qrmsw:parentRole a rdf:Property ;
+#   rdfs:label 'Parent role'@en ;
+#   skos:closeMatch skos:narrower ;
+#   rdfs:comment 'In a parentRole statement, the subject role has all the access permissions of the object role. This means: if a user has the subject role, then he/she also has the object role.'@en ;
+#   rdfs:domain qrmsw:UserRole ;
+#   rdfs:range qrmsw:UserRole .
 
 qrmsw:variable a rdf:Property ;
   rdfs:label 'Variable'@en ;
@@ -340,34 +335,26 @@ qrmsw:schema a rdf:Property ;
   rdfs:comment '''
     Schema of JSON data.
   '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:JsonValue qrmsw:JsonVariable qrmsw:JsonParameter )
-  ];
-  rdfs:range [
-    owl:unionOf ( qrmd:anyIRI qrmd:json )
-  ].
+  rdfs:domain qrmsw:AnyJson ;
+  rdfs:range qrmd:anyIRI .
 
 qrmsw:shape a rdf:Property ;
   rdfs:label 'Shape'@en ;
   rdfs:comment '''
     ShEx or SHACL shape of semantic data.
   '''@en ;
-  rdfs:domain [
-    owl:unionOf ( qrmsw:SemanticValue qrmsw:SemanticVariable qrmsw:SemanticParameter )
-  ];
-  rdfs:range [
-    owl:unionOf ( qrmd:anyIRI qrmd:shex )
-  ].
+  rdfs:domain qrmsw:AnySemantic ;
+  rdfs:range qrmd:anyIRI .
 
 qrmsw:comment a rdf:Property ;
   rdfs:label 'Comment'@en ;
   rdfs:range rdfs:Literal ;
   skos:exactMatch rdfs:comment .
 
-qrmsw:sameAs a rdf:Property ;
-  rdfs:label 'Same as'@en ;
-  rdfs:comment ''@en ;
-  rdfs:domain rdfs:Class ;
-  rdfs:range rdfs:Class ;
-  skos:exactMatch rdfs:comment .
+# qrmsw:sameAs a rdf:Property ;
+#   rdfs:label 'Same as'@en ;
+#   rdfs:comment ''@en ;
+#   rdfs:domain rdfs:Class ;
+#   rdfs:range rdfs:Class ;
+#   skos:exactMatch rdfs:comment .
 

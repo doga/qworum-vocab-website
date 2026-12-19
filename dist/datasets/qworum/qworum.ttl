@@ -1,12 +1,6 @@
 BASE </.well-known/qworum.ttl>
 PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
 
-[]
-  # a :ClassPath ;
-  :classPath 'email-client';
-  :comment 'Class path starts with `/email-client/:version/` or `/:language/email-client/:version/`.'@en ;
-
-  :class [
-    :label 'Email client v1.0.0'@en;
-    :sameAs <https://vocab.qworum.net/classes/email-client.ttl#1.0.0> ;
-  ] .
+</classes/application.ttl#1.0.0> a :Class ;
+  :label 'Application'@en, 'Anwendung'@de, 'Application'@fr, 'Uygulama'@tr ;
+  :version '1.0.0' .

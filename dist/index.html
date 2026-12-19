@@ -28,30 +28,29 @@
   </style>
 </head>
 <body>
-  <h1>Qworum's RDF vocabularies</h1>
+  <h1>Qworum vocabularies</h1>
   <p>
-    To view the RDF files as human-readable HTML, install the <a href="https://chromewebstore.google.com/detail/rdf-viewer/faagocbckgmgaihajdohdogcjglpeccc" target="_blank" title="RDF Viewer browser extension on Chrome Web Store" rel="noopener"><em>RDF Viewer</em> browser extension</a>. For RDF specialists, the raw RDF files remain accessible after installing.
+    Install the <a href="https://chromewebstore.google.com/detail/rdf-viewer/faagocbckgmgaihajdohdogcjglpeccc" target="_blank" title="RDF Viewer browser extension on Chrome Web Store" rel="noopener"><em>RDF Viewer</em> browser extension</a> to view the RDF files.
   </p>
+
   <section id="ontologies">
-    <h2>Ontologies</h2>
-    <dl>
-      <dt id="qrmm"><a href="qrmm.ttl"><code>qrmm</code></a></dt>
-      <dd>A general-purpose ontology.</dd>
-    </dl>
-    <dl>
-      <dt id="qrmd"><a href="qrmd.ttl"><code>qrmd</code></a></dt>
-      <dd>Defines datatypes.</dd>
-    </dl>
+    <h2>RDF Ontologies</h2>
     <dl>
       <dt id="qrmsw"><a href="qrmsw.ttl"><code>qrmsw</code></a></dt>
       <dd>An ontology for describing Qworum services.</dd>
+
+      <dt id="qrmm"><a href="qrmm.ttl"><code>qrmm</code></a></dt>
+      <dd>A general-purpose ontology.</dd>
+
+      <dt id="qrmd"><a href="qrmd.ttl"><code>qrmd</code></a></dt>
+      <dd>Defines datatypes.</dd>
     </dl>
   </section>
 
   <section id="annotations">
-    <!-- <h2>Prose annotations</h2> -->
-    <h2 class="wip">Prose annotations</h2>
-    <p>Prose annotations are useful for translating RDF statements into human prose which is understandable by LLMs and humans.</p>
+    <h2>Prose annotations for RDF datasets</h2>
+    <!-- <h2 class="wip">Prose annotations</h2> -->
+    <p>Prose annotations are useful for translating RDF statements into human prose which is understandable by LLMs (and humans).</p>
     <dl>
       <dt id="rdf+rdfs"><a href="prose-annotations/rdf-and-rdfs.ttl"><code>rdf</code> and <code>rdfs</code> annotations</a></dt>
       <dd>
@@ -80,15 +79,36 @@
     </p>
   </section>
   <section id="datasets">
-    <h2>Datasets</h2>
+    <h2>RDF Datasets</h2>
     <ul>
       <li>
         <a href="/datasets/henry-viii-king-of-england.ttl">A dataset using the <code>bio</code> ontology</a>.
       </li>
-      <li>
-        <a href="/datasets/qworum.ttl">An API description using the <code>qrmsw</code> ontology</a>.
-      </li>
     </ul>
   </section>
+
+  <section id="qworum-individuals">
+    <h2>Predefined data useable in the definitions of Qworum APIs</h2>
+
+    <p>Qworum interfaces:</p>
+    <ul>
+      <li><a href="/interfaces/application.ttl">Application</a></li>
+    </ul>
+
+    <p>JSON schemas:</p>
+    <ul>
+      <li><a href="/schemas/email-address.schema.json">Email address</a></li>
+      <li><a href="/schemas/string.schema.json">String</a></li>
+    </ul>
+
+    <!-- <section id="rdf-shapes">
+      <h3>RDF shapes</h3>
+      <ul>
+        <li><a href=""></a></li>
+      </ul>
+    </section> -->
+
+  </section>
+
 </body>
 </html>

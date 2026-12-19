@@ -75,10 +75,9 @@ qrmd:semver a rdfs:Datatype ;
   rdfs:label 'Semantic version'@en ;
   rdfs:comment '''
     A semantic version such as "3.7.9-pre.1+revision.15723". 
-    
-    These are parseable by this regex: 
-    /^(?<major>0|[1-9]\\d*)\\.(?<minor>0|[1-9]\\d*)\\.(?<patch>0|[1-9]\\d*)(?:-(?<pre>(?:0|[1-9]\\d*|\\d*[a-zA-Z-][a-zA-Z0-9-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][a-zA-Z0-9-]*))*))?(?:\\+(?<build>[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$/
   '''@en ;
   rdfs:seeAlso 
     'https://semver.org/'^^qrmd:anyIRI ,
-    'https://github.com/jlindsey/semantic'^^qrmd:anyIRI .
+    'https://github.com/jlindsey/semantic'^^qrmd:anyIRI ,
+    'https://jsr.io/@arma/semver'^^qrmd:anyIRI ,
+    'https://github.com/doga/semver'^^qrmd:anyIRI .

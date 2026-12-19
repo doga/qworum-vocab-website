@@ -1,10 +1,11 @@
+BASE <https://vocab.qworum.net/interfaces/application.ttl>
 PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
 
 <#1.0.0> a :Interface ;
   :label 'Application interface v1.0.0'@en ;
   :method [
     :label 'Main method'@en ;
-    :path 'main/';
+    :path 'main';
   ] .
 
 

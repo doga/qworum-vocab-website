@@ -1,5 +1,4 @@
 PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
-PREFIX my: <#>
 PREFIX qrmd: <https://vocab.qworum.net/qrmd.ttl#>
 PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
 
@@ -24,7 +23,6 @@ PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
   ];
   :method [
     :path 'settings/';
-    :userRole my:admin 
   ].
 
 # my:Test-1.0.0 a :Class ;
