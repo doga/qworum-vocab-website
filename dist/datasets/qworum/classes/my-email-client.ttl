@@ -6,11 +6,12 @@ PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
   :implements <../interfaces/email-client.ttl#1.0.0> ;
   :label 'Email client application'@en;
   :version '1.0.0';
+  :basePath '/app'; # '/app/:version', '/:language/app/:version';
   # :basePath '/:version', '/:language/:version';
   :property [ # qrmsw:ObjectProperty
     :name 'contacts';
     :comment 'some contacts'@en, 'quelques contacts'@fr ;
-    :type <https://site.example/classes.ttl#Contacts-1.0.0>;
+    :class <https://site.example/classes.ttl#Contacts-1.0.0>;
     # :private true
   ];
   :method [

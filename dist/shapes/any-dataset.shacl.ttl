@@ -1,0 +1,3 @@
+PREFIX sh: <http://www.w3.org/ns/shacl#> 
+
+<#AnyNodeShape> a sh:NodeShape .
