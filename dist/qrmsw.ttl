@@ -346,6 +346,13 @@ qrmsw:shape a rdf:Property ;
   rdfs:domain qrmsw:AnySemantic ;
   rdfs:range qrmd:anyIRI .
 
+qrmsw:class a rdf:Property ;
+  rdfs:label 'Class'@en ;
+  rdfs:comment '''
+    Class of a property or variable.
+  '''@en ;
+  rdfs:range qrmsw:Class .
+
 qrmsw:comment a rdf:Property ;
   rdfs:label 'Comment'@en ;
   rdfs:range rdfs:Literal ;

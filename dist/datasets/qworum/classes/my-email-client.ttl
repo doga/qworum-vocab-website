@@ -9,11 +9,13 @@ PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
   # :basePath '/:version', '/:language/:version';
   :property [ # qrmsw:ObjectProperty
     :name 'contacts';
+    :comment 'some contacts'@en, 'quelques contacts'@fr ;
     :type <https://site.example/classes.ttl#Contacts-1.0.0>;
-    :private true
+    # :private true
   ];
   :method [
     :path 'main/';
+    :comment 'the main method'@en, 'la méthode principale'@fr ;
   ];
   :method [
     :path 'view/';
