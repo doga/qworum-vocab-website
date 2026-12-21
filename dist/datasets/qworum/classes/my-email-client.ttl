@@ -14,18 +14,35 @@ PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
     :class <https://site.example/classes.ttl#Contacts-1.0.0>;
     # :private true
   ];
+  :property [ # qrmsw:ObjectProperty
+    :name 'some json';
+    :schema 'https://vocab.qworum.net/schemas/object.schema.json';
+    # :private true
+  ];
   :method [
     :path 'main/';
     :comment 'the main method'@en, 'la méthode principale'@fr ;
+    :returns [:schema 'https://vocab.qworum.net/schemas/null.schema.json']
   ];
   :method [
     :path 'view/';
+    :parameter [
+      :name 'param';
+      :schema 'https://vocab.qworum.net/schemas/object.schema.json';
+    ];
+    :parameter [
+      :name 'param 2';
+      :shape 'https://vocab.qworum.net/shapes/any-dataset.shacl.ttl';
+    ];
+    :returns [:schema 'https://vocab.qworum.net/schemas/null.schema.json']
   ];
   :method [
     :path 'compose/';
+    :returns [:schema 'https://vocab.qworum.net/schemas/null.schema.json']
   ];
   :method [
     :path 'settings/';
+    :returns [:schema 'https://vocab.qworum.net/schemas/null.schema.json']
   ].
 
 # my:Test-1.0.0 a :Class ;

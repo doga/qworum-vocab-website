@@ -3,7 +3,7 @@ PREFIX qrmsw: <#>
 PREFIX qrmd:  <https://vocab.qworum.net/qrmd.ttl#>
 PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+# PREFIX owl:   <http://www.w3.org/2002/07/owl#>
 PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
 PREFIX vann:  <http://purl.org/vocab/vann/>
 PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
@@ -111,26 +111,26 @@ qrmsw:SemanticParameter rdfs:subClassOf qrmsw:Parameter, qrmsw:AnySemantic ;
     
   '''@en .
 
-##### Variable
-qrmsw:Variable a rdfs:Class ;
-  rdfs:label 'Variable'@en ;
+##### Local
+qrmsw:Local a rdfs:Class ;
+  rdfs:label 'Local'@en ;
   rdfs:comment '''
-    Variable in a method.
+    Local in a method.
   '''@en .
 
-qrmsw:ObjectVariable rdfs:subClassOf qrmsw:Variable ;
+qrmsw:LocalObject rdfs:subClassOf qrmsw:Local ;
   rdfs:label 'Object variable'@en ;
   rdfs:comment '''
-    Variable whose value is an instance of a Qworum class.
+    Local whose value is an instance of a Qworum class.
   '''@en .
 
-qrmsw:JsonVariable rdfs:subClassOf qrmsw:Variable, qrmsw:AnyJson ;
+qrmsw:LocalJson rdfs:subClassOf qrmsw:Local, qrmsw:AnyJson ;
   rdfs:label 'JSON variable'@en ;
   rdfs:comment '''
     
   '''@en .
 
-qrmsw:SemanticVariable rdfs:subClassOf qrmsw:Variable, qrmsw:AnySemantic ;
+qrmsw:LocalSemantic rdfs:subClassOf qrmsw:Local, qrmsw:AnySemantic ;
   rdfs:label 'Semantic variable'@en ;
   rdfs:comment '''
     
@@ -156,17 +156,17 @@ qrmsw:SemanticValue rdfs:subClassOf qrmsw:Value, qrmsw:AnySemantic ;
   '''@en .
 
 ##### 
-qrmsw:UserRole a rdfs:Class ;
-  rdfs:label 'User role'@en ;
-  rdfs:comment '''
-    User roles is how methods restrict access to them. Class descriptions can indicate which roles will be let through for which methods.
-  '''@en .
+# qrmsw:UserRole a rdfs:Class ;
+#   rdfs:label 'User role'@en ;
+#   rdfs:comment '''
+#     User roles is how methods restrict access to them. Class descriptions can indicate which roles will be let through for which methods.
+#   '''@en .
 
-qrmsw:Roleset a rdfs:Class ;
-  rdfs:label 'User roles'@en ;
-  rdfs:comment '''
-    A set of user roles that maps out the types of users for a given application category. Examples: a roleset for CMS applications, or a roleset for tenant applications. Application-specific rolesets are also allowed.
-  '''@en .
+# qrmsw:Roleset a rdfs:Class ;
+#   rdfs:label 'User roles'@en ;
+#   rdfs:comment '''
+#     A set of user roles that maps out the types of users for a given application category. Examples: a roleset for CMS applications, or a roleset for tenant applications. Application-specific rolesets are also allowed.
+#   '''@en .
 
 qrmsw:Fault a rdfs:Class ;
   rdfs:label 'Fault'@en ;
@@ -298,20 +298,20 @@ qrmsw:optional a rdf:Property ;
 #   rdfs:domain qrmsw:UserRole ;
 #   rdfs:range qrmsw:UserRole .
 
-qrmsw:variable a rdf:Property ;
-  rdfs:label 'Variable'@en ;
+qrmsw:local a rdf:Property ;
+  rdfs:label 'Local'@en ;
   rdfs:comment '''
     Local variable in a method.
   '''@en ;
   rdfs:domain qrmsw:Method ;
-  rdfs:range qrmsw:Variable .
+  rdfs:range qrmsw:Local .
 
 qrmsw:type a rdf:Property ;
   rdfs:label 'Type'@en ;
   rdfs:comment '''
     Class of a property or variable.
   '''@en ;
-  rdfs:domain qrmsw:ObjectVariable ;
+  rdfs:domain qrmsw:LocalObject ;
   rdfs:range qrmsw:Class .
 
 qrmsw:returns a rdf:Property ;
