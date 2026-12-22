@@ -1,6 +1,6 @@
 BASE </.well-known/qworum.ttl>
 PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
 
-</classes/application.ttl#1.0.0> a :Class ;
-  :label 'Application'@en, 'Anwendung'@de, 'Application'@fr, 'Uygulama'@tr ;
-  :version '1.0.0' .
+</classes/email-client.ttl#id> a :Class ;
+  :label 'Email client application'@en.
+

@@ -1,12 +1,13 @@
 PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
-PREFIX qrmd: <https://vocab.qworum.net/qrmd.ttl#>
-PREFIX qrmm: <https://vocab.qworum.net/qrmm.ttl#>
 
-<#1.0.0> a :Class ;
-  :implements <../interfaces/email-client.ttl#1.0.0> ;
+<#id> a :Class ;
   :label 'Email client application'@en;
-  :version '1.0.0';
   :basePath '/app'; # '/app/:version', '/:language/app/:version';
+  :release <#1.0.0>.
+
+<#1.0.0> a :VersionedClass ;
+  :implements </interfaces/email-client.ttl#1.0.0>;
+  :version '1.0.0';
   # :basePath '/:version', '/:language/:version';
   :property [ # qrmsw:ObjectProperty
     :name 'contacts';

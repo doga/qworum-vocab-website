@@ -29,15 +29,18 @@ PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
 qrmsw:ComputeUnit a rdfs:Class ;
   rdfs:label 'Compute unit'@en ;
   rdfs:comment '''
-    Parent RDF class of Qworum classes and interfaces.
-    Used instead of [owl:unionOf (qrmsw:Class qrmsw:Interface)] in term definitions.
+    Parent RDF class of versioned Qworum class releases and interfaces.
+    Used instead of [owl:unionOf (qrmsw:VersionedClass qrmsw:Interface)] in term definitions.
   '''@en .
 
-qrmsw:Class a rdfs:Class ; rdfs:subClassOf qrmsw:ComputeUnit ;
+qrmsw:Class a rdfs:Class ;
+  rdfs:label 'Qworum class'@en .
+
+qrmsw:VersionedClass a rdfs:Class ; rdfs:subClassOf qrmsw:ComputeUnit ;
 # qrmsw:Class rdfs:subClassOf rdfs:Class ;
-  rdfs:label 'Qworum class'@en ;
+  rdfs:label 'Versioned release of a Qworum class'@en ;
   rdfs:comment '''
-    A Qworum API. Qworum APIs are classes in the OOP sense, and they are instantiated in Qworum sessions. Instances of Qworum classes are called "Qworum objects".
+    
   '''@en .
 
 qrmsw:Interface a rdfs:Class ; rdfs:subClassOf qrmsw:ComputeUnit ;
@@ -113,25 +116,25 @@ qrmsw:SemanticParameter rdfs:subClassOf qrmsw:Parameter, qrmsw:AnySemantic ;
 
 ##### Local
 qrmsw:Local a rdfs:Class ;
-  rdfs:label 'Local'@en ;
+  rdfs:label 'Local variable'@en ;
   rdfs:comment '''
-    Local in a method.
+    Local variable in a method.
   '''@en .
 
 qrmsw:LocalObject rdfs:subClassOf qrmsw:Local ;
-  rdfs:label 'Object variable'@en ;
+  rdfs:label 'Local object variable'@en ;
   rdfs:comment '''
-    Local whose value is an instance of a Qworum class.
+    Local variable whose value is an instance of a Qworum class.
   '''@en .
 
 qrmsw:LocalJson rdfs:subClassOf qrmsw:Local, qrmsw:AnyJson ;
-  rdfs:label 'JSON variable'@en ;
+  rdfs:label 'Local JSON variable'@en ;
   rdfs:comment '''
     
   '''@en .
 
 qrmsw:LocalSemantic rdfs:subClassOf qrmsw:Local, qrmsw:AnySemantic ;
-  rdfs:label 'Semantic variable'@en ;
+  rdfs:label 'Local semantic variable'@en ;
   rdfs:comment '''
     
   '''@en .
@@ -182,7 +185,7 @@ qrmsw:version a rdf:Property ;
   rdfs:comment '''
     Class version. The semver notation is used.
   '''@en ;
-  rdfs:domain qrmsw:Class ;
+  rdfs:domain qrmsw:VersionedClass ;
   # rdfs:domain qrmsw:ComputeUnit ;
   rdfs:range xsd:string .
 
@@ -191,7 +194,7 @@ qrmsw:implements a rdf:Property ;
   rdfs:comment '''
     Indicates that the subject class is implementing the object interface.
   '''@en ;
-  rdfs:domain qrmsw:Class ;
+  rdfs:domain qrmsw:VersionedClass ;
   rdfs:range qrmsw:Interface .
 
 qrmsw:extends a rdf:Property ;
@@ -213,7 +216,7 @@ qrmsw:label a rdf:Property ;
 qrmsw:name a rdf:Property ;
   rdfs:label 'Name'@en ;
   rdfs:comment '''
-    Name of a property, parameter or variable.
+    Name of a property, parameter or local variable.
   '''@en ;
   rdfs:range xsd:string .
 
@@ -238,6 +241,11 @@ qrmsw:basePath a rdf:Property;
   rdfs:label 'Base path'@en ;
   rdfs:domain qrmsw:Class ;
   rdfs:range xsd:string .
+
+qrmsw:release a rdf:Property;
+  rdfs:label 'Versioned class release'@en ;
+  rdfs:domain qrmsw:Class ;
+  rdfs:range qrmsw:VersionedClass .
 
 qrmsw:path a rdf:Property;
   rdfs:label 'Method path'@en ;
