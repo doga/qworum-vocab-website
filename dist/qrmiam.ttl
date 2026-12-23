@@ -1,0 +1,94 @@
+BASE <https://vocab.qworum.net/qrmiam.ttl>
+PREFIX qrmiam: <#>
+PREFIX qrmd:  <https://vocab.qworum.net/qrmd.ttl#>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+# PREFIX owl:   <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+PREFIX vann:  <http://purl.org/vocab/vann/>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+
+<https://vocab.qworum.net/qrmiam.ttl>
+  vann:preferredNamespacePrefix 'qrmiam';
+  vann:preferredNamespaceUri 'https://vocab.qworum.net/qrmiam.ttl#'^^qrmd:anyIRI ;
+  rdfs:label 'QRMIAM: Qworum Identity and Access Management (IAM) Ontology'@en ;
+  rdfs:comment '''
+  '''@en ;
+  vann:example '''
+    PREFIX qrmiam: <https://vocab.qworum.net/qrmiam.ttl#>
+    PREFIX qrmd:  <https://vocab.qworum.net/qrmd.ttl#>
+  '''^^qrmd:turtle .
+
+
+################### CLASSES #########################################################
+qrmiam:Organisation a rdfs:Class ;
+  rdfs:label 'Organisation'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmiam:Group a rdfs:Class ;
+  rdfs:label 'Group'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmiam:Partnership a rdfs:Class ;
+  rdfs:label 'Partnership'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmiam:User a rdfs:Class ;
+  rdfs:label 'User'@en ;
+  rdfs:comment '''
+    
+  '''@en .
+
+qrmiam:UserRole a rdfs:Class ;
+  rdfs:label 'User role'@en ;
+  rdfs:comment '''
+    User roles is how methods restrict access to them. Class descriptions can indicate which roles will be let through for which methods.
+  '''@en .
+
+qrmiam:Roleset a rdfs:Class ;
+  rdfs:label 'Role set'@en ;
+  rdfs:comment '''
+    A set of user roles that maps out the types of users for a given application category. Examples: a roleset for CMS applications, or a roleset for tenant applications. Application-specific rolesets are also allowed.
+  '''@en .
+
+
+################### PREDICATES #########################################################
+
+qrmiam:owner a rdf:Property ;
+  rdfs:label 'Owner'@en ;
+  rdfs:comment '''
+    
+  '''@en ;
+  rdfs:domain qrmiam:Group ;
+  rdfs:range qrmiam:User .
+
+qrmiam:roleset a rdf:Property ;
+  rdfs:label 'Role set'@en ;
+  rdfs:comment '''
+    
+  '''@en ;
+  rdfs:domain qrmiam:Class ;
+  rdfs:range qrmiam:Roleset .
+
+qrmiam:userRole a rdf:Property ;
+  rdfs:label 'User role'@en ;
+  rdfs:comment '''
+    User roles that control access to class methods. (⚠️🚧 also interface methods? if not, should interface methods be a separate class from class methods?)
+  '''@en ;
+  rdfs:domain [
+    owl:unionOf ( qrmiam:Method qrmiam:Roleset )
+  ];
+  rdfs:range qrmiam:UserRole .
+
+qrmiam:parentRole a rdf:Property ;
+  rdfs:label 'Parent role'@en ;
+  skos:closeMatch skos:narrower ;
+  rdfs:comment 'In a parentRole statement, the subject role has all the access permissions of the object role. This means: if a user has the subject role, then he/she also has the object role.'@en ;
+  rdfs:domain qrmiam:UserRole ;
+  rdfs:range qrmiam:UserRole .

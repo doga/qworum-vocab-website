@@ -16,11 +16,8 @@ PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
     An ontology for describing Qworum services. Service/API owners can publish service descriptions on the same website. These descriptions have the path /.well-known/qworum.ttl. These descriptions are useful for AI-piloted Qworum applications, and to provide IDE support for Qworum.
   '''@en ;
   vann:example '''
-    PREFIX foaf:  <http://xmlns.com/foaf/0.1/>
-    PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
     PREFIX qrmsw: <https://vocab.qworum.net/qrmsw.ttl#>
     PREFIX qrmd:  <https://vocab.qworum.net/qrmd.ttl#>
-    PREFIX :      <http://site.example/>
   '''^^qrmd:turtle .
 
 
@@ -159,18 +156,6 @@ qrmsw:SemanticValue rdfs:subClassOf qrmsw:Value, qrmsw:AnySemantic ;
   '''@en .
 
 ##### 
-# qrmsw:UserRole a rdfs:Class ;
-#   rdfs:label 'User role'@en ;
-#   rdfs:comment '''
-#     User roles is how methods restrict access to them. Class descriptions can indicate which roles will be let through for which methods.
-#   '''@en .
-
-# qrmsw:Roleset a rdfs:Class ;
-#   rdfs:label 'User roles'@en ;
-#   rdfs:comment '''
-#     A set of user roles that maps out the types of users for a given application category. Examples: a roleset for CMS applications, or a roleset for tenant applications. Application-specific rolesets are also allowed.
-#   '''@en .
-
 qrmsw:Fault a rdfs:Class ;
   rdfs:label 'Fault'@en ;
   rdfs:comment '''
@@ -280,31 +265,6 @@ qrmsw:optional a rdf:Property ;
 #     owl:unionOf ( qrmsw:Property qrmsw:Method )
 #   ];
 #   rdfs:range xsd:boolean .
-
-# qrmsw:roleset a rdf:Property ;
-#   rdfs:label 'Roleset'@en ;
-#   rdfs:comment '''
-    
-#   '''@en ;
-#   rdfs:domain qrmsw:Class ;
-#   rdfs:range qrmsw:Roleset .
-
-# qrmsw:userRole a rdf:Property ;
-#   rdfs:label 'User role'@en ;
-#   rdfs:comment '''
-#     User roles that control access to class methods. (⚠️🚧 also interface methods? if not, should interface methods be a separate class from class methods?)
-#   '''@en ;
-#   rdfs:domain [
-#     owl:unionOf ( qrmsw:Method qrmsw:Roleset )
-#   ];
-#   rdfs:range qrmsw:UserRole .
-
-# qrmsw:parentRole a rdf:Property ;
-#   rdfs:label 'Parent role'@en ;
-#   skos:closeMatch skos:narrower ;
-#   rdfs:comment 'In a parentRole statement, the subject role has all the access permissions of the object role. This means: if a user has the subject role, then he/she also has the object role.'@en ;
-#   rdfs:domain qrmsw:UserRole ;
-#   rdfs:range qrmsw:UserRole .
 
 qrmsw:local a rdf:Property ;
   rdfs:label 'Local'@en ;
